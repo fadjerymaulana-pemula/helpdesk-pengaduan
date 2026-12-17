@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - Helpdesk & Pengaduan Kampus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">Helpdesk<span>Admin</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Portal Pengadu</a></li>
+          <li id="menuKeluar" style="display: none;"><a href="#" id="btnLogoutAdmin">Keluar Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Layar Login PIN Admin -->
+  <section id="loginAdminBox" class="section">
+    <div class="container">
+      <div class="form-card" style="max-width: 420px; text-align: center;">
+        <h2 class="section-title" style="font-size: 1.4rem;">Akses Terbatas Admin</h2>
+        <p class="section-subtitle" style="margin-bottom: 18px;">Masukkan kode akses admin (<code>admin123</code>) untuk mengelola laporan.</p>
+        <div id="notifikasiLogin" class="alert" style="display: none;"></div>
+        <form id="formLoginAdmin" novalidate>
+          <div class="form-group" style="text-align: left;">
+            <label for="kodeAdmin">Kode / PIN Admin</label>
+            <input type="password" id="kodeAdmin" placeholder="Masukkan kode admin">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Panel Admin</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Utama Admin -->
+  <div id="panelAdmin" style="display: none;">
+    <section id="ringkasan" class="hero-unpam" style="padding: 45px 0;">
+      <div class="container">
+        <h1>Panel Pengelolaan Pengaduan Admin</h1>
+        <p>Kelola status tindak lanjut laporan mahasiswa, saring berdasarkan status, atau hapus laporan yang tidak valid.</p>
+      </div>
+    </section>
+
+    <section id="kelola-laporan" class="section">
+      <div class="container">
+        <div id="notifikasi" class="alert" style="display: none;"></div>
+
+        <div class="header-laporan">
+          <div>
+            <h2 class="section-title" style="text-align: left; margin-bottom: 5px;">Kelola Daftar Laporan</h2>
+            <p class="section-subtitle" style="text-align: left; margin-bottom: 0;">
+              Ditampilkan: <strong id="totalLaporan">0</strong> laporan
+            </p>
+          </div>
+
+          <div class="filter-box">
+            <select id="filterStatus" class="select-status" style="padding: 9px 12px;">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <input type="text" id="cariLaporan" placeholder="Cari ID / judul / nama...">
+            <button type="button" id="btnMuatAjax" class="btn btn-secondary">Reset dari JSON (AJAX)</button>
+          </div>
+        </div>
+
+        <div id="listContainer" class="list-laporan"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Helpdesk & Pengaduan Kampus - Universitas Pamulang Serang.</p>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helpdesk & Pengaduan Kampus - UNPAM Serang</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">Helpdesk<span>UNPAM Serang</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#kategori">Kategori</a></li>
+          <li><a href="#form-pengaduan">Buat Laporan</a></li>
+          <li><a href="#daftar-laporan">Status Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. BERANDA: Perkenalan Universitas Pamulang (UNPAM) Kampus Serang -->
+  <section id="beranda" class="hero-unpam">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="hero-badge">Universitas Pamulang • Kampus Serang</span>
+        <h1>Portal Pengaduan & Helpdesk Mahasiswa UNPAM Serang</h1>
+        <p>
+          Universitas Pamulang (UNPAM) Kampus Serang hadir mendukung kegiatan perkuliahan mahasiswa, dosen, dan tenaga kependidikan di wilayah Banten. Melalui layanan helpdesk ini, setiap kendala fasilitas ruang kelas, jaringan kampus, layanan akademik, maupun administrasi dapat dilaporkan secara terarah.
+        </p>
+        <div class="hero-actions">
+          <a href="#form-pengaduan" class="btn btn-light">Ajukan Pengaduan</a>
+          <a href="#daftar-laporan" class="btn btn-outline-light">Cek Status Tiket</a>
+        </div>
+      </div>
+
+      <div class="kampus-card">
+        <h3>Profil Singkat Kampus</h3>
+        <p class="kampus-desc">Layanan terpadu civitas akademika UNPAM PSDKU / Kampus Serang.</p>
+        <ul class="kampus-info">
+          <li><strong>Institusi:</strong> Universitas Pamulang (UNPAM)</li>
+          <li><strong>Lokasi:</strong> Kota Serang, Provinsi Banten</li>
+          <li><strong>Layanan:</strong> Helpdesk Fasilitas, TI, Akademik & TU</li>
+          <li><strong>Jam Layanan:</strong> Senin – Sabtu (08.00 – 20.00 WIB)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. KATEGORI: Kartu Bernomor & Aksen Garis Kiri -->
+  <section id="kategori" class="section section-kategori">
+    <div class="container">
+      <div class="section-header-left">
+        <span class="tag-kecil">KLASIFIKASI MASALAH</span>
+        <h2 class="section-title">Kategori Pengaduan</h2>
+        <p class="section-subtitle">Klik salah satu kartu kategori di bawah untuk langsung mengisinya ke formulir pengaduan.</p>
+      </div>
+
+      <div class="grid-kategori">
+        <div class="card-kategori" data-kategori="Fasilitas & Kelas">
+          <span class="nomor-kategori">01</span>
+          <h3>Fasilitas & Kelas</h3>
+          <p>AC, proyektor, meja/kursi, lampu, dan kebersihan ruang kuliah.</p>
+        </div>
+        <div class="card-kategori" data-kategori="Jaringan & WiFi">
+          <span class="nomor-kategori">02</span>
+          <h3>Jaringan & WiFi</h3>
+          <p>Koneksi internet kampus, akses WiFi area belajar, dan perangkat TI.</p>
+        </div>
+        <div class="card-kategori" data-kategori="Akademik & KRS">
+          <span class="nomor-kategori">03</span>
+          <h3>Akademik & KRS</h3>
+          <p>Portal akademik, pengisian KRS, jadwal kuliah, dan rekap nilai.</p>
+        </div>
+        <div class="card-kategori" data-kategori="Administrasi & Keuangan">
+          <span class="nomor-kategori">04</span>
+          <h3>Administrasi & Keuangan</h3>
+          <p>Informasi pembayaran biaya kuliah, surat keterangan, dan layanan TU.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BUAT LAPORAN: Area Formulir Berbingkai Tegas dengan Panduan -->
+  <section id="form-pengaduan" class="section section-form" style="display: none;">
+    <div class="container">
+      <div class="form-wrapper">
+        <div class="form-banner">
+          <span class="tag-form">FORMULIR RESMI</span>
+          <h2>Buat Laporan Pengaduan</h2>
+          <p>Pastikan NIM/NIP, lokasi/ruang, dan uraian masalah ditulis jelas agar tim helpdesk UNPAM Serang dapat menindaklanjuti lebih cepat.</p>
+        </div>
+
+        <div id="notifikasi" class="alert" style="display: none;"></div>
+
+        <form id="pengaduanForm" class="form-card" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap *</label>
+              <input type="text" id="nama" placeholder="Contoh: Fadjeri Maulana">
+              <small class="error-text" id="err-nama"></small>
+            </div>
+            <div class="form-group">
+              <label for="nim">NIM / NIP *</label>
+              <input type="text" id="nim" placeholder="Contoh: 2310114001">
+              <small class="error-text" id="err-nim"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pilihKategori">Kategori Masalah *</label>
+              <select id="pilihKategori">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Fasilitas & Kelas">Fasilitas & Kelas</option>
+                <option value="Jaringan & WiFi">Jaringan & WiFi</option>
+                <option value="Akademik & KRS">Akademik & KRS</option>
+                <option value="Administrasi & Keuangan">Administrasi & Keuangan</option>
+              </select>
+              <small class="error-text" id="err-kategori"></small>
+            </div>
+            <div class="form-group">
+              <label for="judul">Judul Laporan *</label>
+              <input type="text" id="judul" placeholder="Contoh: Proyektor Ruang 201 Mati">
+              <small class="error-text" id="err-judul"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="deskripsi">Detail Permasalahan *</label>
+            <textarea id="deskripsi" rows="4" placeholder="Jelaskan gedung/ruang di UNPAM Serang, waktu kejadian, dan kendala yang dialami..."></textarea>
+            <small class="error-text" id="err-deskripsi"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Kirim Pengaduan</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STATUS TIKET & DAFTAR LAPORAN MASUK -->
+  <section id="daftar-laporan" class="section">
+    <div class="container">
+      <div class="header-laporan">
+        <div>
+          <span class="tag-kecil">PELACAKAN LAPORAN</span>
+          <h2 class="section-title" style="text-align: left; margin-bottom: 5px;">Status Tiket & Daftar Laporan</h2>
+          <p class="section-subtitle" style="text-align: left; margin-bottom: 0;">
+            Ketik ID tiket (misalnya <code>TKT-436</code>), NIM, nama, judul, atau status (<code>Menunggu</code>, <code>Diproses</code>, <code>Selesai</code>) • Total: <strong id="totalLaporan">0</strong>
+          </p>
+        </div>
+        <div class="filter-box">
+          <input type="text" id="cariLaporan" placeholder="Cari ID tiket / NIM / judul / status...">
+          <button type="button" id="btnMuatAjax" class="btn btn-secondary">Muat Ulang JSON (AJAX)</button>
+        </div>
+      </div>
+
+      <div id="listContainer" class="list-laporan"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Helpdesk & Pengaduan Kampus - Universitas Pamulang Serang.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
