@@ -1,0 +1,32 @@
+[
+  {
+    "id": "TKT-101",
+    "nama": "Budi Santoso",
+    "nim": "2310114001",
+    "kategori": "Fasilitas & Kelas",
+    "judul": "AC Ruang Lab 302 Tidak Dingin",
+    "deskripsi": "Suhu ruangan sangat panas saat jam praktikum siang, mohon segera diperbaiki.",
+    "tanggal": "17 Des 2026",
+    "status": "Diproses"
+  },
+  {
+    "id": "TKT-102",
+    "nama": "Siti Aminah",
+    "nim": "2310114045",
+    "kategori": "Jaringan & WiFi",
+    "judul": "WiFi Kampus Lantai 2 Sering Putus",
+    "deskripsi": "Koneksi SSID Kampus-Mhs terputus setiap 5 menit sejak pagi hari.",
+    "tanggal": "16 Des 2026",
+    "status": "Menunggu"
+  },
+  {
+    "id": "TKT-103",
+    "nama": "Ahmad Fauzi",
+    "nim": "2310114089",
+    "kategori": "Akademik & KRS",
+    "judul": "Nilai Mata Kuliah Belum Muncul di Portal",
+    "deskripsi": "Nilai UTS Pemrograman Web pada portal akademik masih kosong padahal sudah ujian.",
+    "tanggal": "15 Des 2026",
+    "status": "Selesai"
+  }
+]
